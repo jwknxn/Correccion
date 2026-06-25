@@ -18,17 +18,16 @@ public class Ejercicio1 {
             this.hijosMenoresEdad = hijosMenoresEdad;
         }
 
-        // Método común para calcular la bonificación por hijos
         protected double calcularBonoHijos() {
-            return (cantidadHijos * 20.0) + (hijosMenoresEdad * 15.0);
+            return (cantidadHijos * 20) + (hijosMenoresEdad * 15);
         }
 
         public abstract double calcularSueldoFinal();
     }
 
     public static class Administrativo extends Personal {
-        private double sueldoBase = 850.0;
-        private String jornada; // "matutina" o "vespertina"
+        private double sueldoBase = 850;
+        private String jornada; 
 
         public Administrativo(int cantidadHijos, int hijosMenoresEdad, String jornada) {
             super(cantidadHijos, hijosMenoresEdad);
@@ -45,10 +44,9 @@ public class Ejercicio1 {
         }
     }
 
-    // SUB CLASE 2
     public static class Operativo extends Personal {
-        private double sueldoBase = 920.0;
-        private String estado; // "campo" o "papeleo"
+        private double sueldoBase = 920;
+        private String estado;
 
         public Operativo(int cantidadHijos, int hijosMenoresEdad, String estado) {
             super(cantidadHijos, hijosMenoresEdad);
@@ -59,23 +57,19 @@ public class Ejercicio1 {
         public double calcularSueldoFinal() {
             double bonoEstado = 0;
             if (estado.equals("campo")) {
-                bonoEstado = 10.0;
+                bonoEstado = 10;
             } else if (estado.equals("papeleo")) {
-                bonoEstado = 5.0;
+                bonoEstado = 5;
             }
             return sueldoBase + bonoEstado + calcularBonoHijos();
         }
     }
 
     public static void main(String[] args) {
-        // Validación Administrativo: 2 hijos, 1 menor de edad, jornada vespertina
         Personal admin = new Administrativo(2, 1, "vespertina");
         System.out.println("Sueldo Administrativo: $" + admin.calcularSueldoFinal()); 
-        // 850 + 3.50 + (2*20) + (1*15) = 908.5
-
-        // Validación Operativo: 3 hijos, 2 menores de edad, en campo
+        
         Personal oper = new Operativo(3, 2, "campo");
         System.out.println("Sueldo Operativo: $" + oper.calcularSueldoFinal());
-        // 920 + 10 + (3*20) + (2*15) = 1020.0
     }
 }

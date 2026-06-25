@@ -19,14 +19,14 @@ public class Ejercicio1 {
         }
 
         protected double calcularBonoHijos() {
-            return (cantidadHijos * 20) + (hijosMenoresEdad * 15);
+            return (cantidadHijos * 20.00) + (hijosMenoresEdad * 15.00);
         }
 
         public abstract double calcularSueldoFinal();
     }
 
     public static class Administrativo extends Personal {
-        private double sueldoBase = 850;
+        private double sueldoBase = 850.00;
         private String jornada; 
 
         public Administrativo(int cantidadHijos, int hijosMenoresEdad, String jornada) {
@@ -45,7 +45,7 @@ public class Ejercicio1 {
     }
 
     public static class Operativo extends Personal {
-        private double sueldoBase = 920;
+        private double sueldoBase = 920.00;
         private String estado;
 
         public Operativo(int cantidadHijos, int hijosMenoresEdad, String estado) {
@@ -57,9 +57,9 @@ public class Ejercicio1 {
         public double calcularSueldoFinal() {
             double bonoEstado = 0;
             if (estado.equals("campo")) {
-                bonoEstado = 10;
+                bonoEstado = 10.00;
             } else if (estado.equals("papeleo")) {
-                bonoEstado = 5;
+                bonoEstado = 5.00;
             }
             return sueldoBase + bonoEstado + calcularBonoHijos();
         }
